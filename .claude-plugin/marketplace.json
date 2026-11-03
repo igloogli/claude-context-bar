@@ -1,0 +1,5 @@
+{
+  "name": "claude-context-bar",
+  "owner": { "name": "igloogli" },
+  "plugins": [{ "name": "context-bar", "source": "./" }]
+}
