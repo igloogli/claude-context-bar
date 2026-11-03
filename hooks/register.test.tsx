@@ -68,21 +68,6 @@ test('cells darken as the bar fills and the last 10% is red', async ($, on) => {
   await $.command.run({ command: 'context-bar', args: '' })
 
   const ui = await $.ui.mount({ ...BAND, surface: 'desktop' })
-  expect((await ui.find({ type: 'Text', text: /^ 95%$/ }))?.props.color).toBe("error")
-  await ui.unmount()
-})
-
-test('the terminal gets the hex gradient and red end', async ($, on) => {
-  stubEngine(on, {
-    startedAt: 0,
-    context: { tokens: 190000, window: 200000, percent: 95 },
-    rateLimits: [],
-  })
-  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
-  await $.command.run({ command: 'context-bar', args: '' })
-  await $.command.run({ command: 'context-bar', args: '' })
-
-  const ui = await $.ui.mount({ ...BAND, surface: 'terminal' })
   expect((await ui.find({ type: 'Text', text: /^ 95%$/ }))?.props.color).toBe('#d0605e')
   await ui.unmount()
 })

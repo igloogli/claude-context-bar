@@ -6,5 +6,5 @@ Context: first version drew one coloured segment per /context category plus a le
 **D-002 One row, fixed height** (2026-11-03, Accepted)
 Context: `Text wrap="truncate-end"` and `flexWrap` still gave two lines in the desktop app. Decision: outer `Box height={1} overflow="hidden"`, fixed 10-cell bars, details clipped rather than wrapped. Rejected: sizing bars from `bodyColumns` (desktop wrapped anyway); thin `━` bars (too hard to see).
 
-**D-003 Colours: per-meter hue, light to dark, red for the last 10%** (2026-11-03, Accepted)
-Context: hex colours rendered black in the desktop app (it does not paint raw colours on the band). Decision: terminal keeps the HSL hex gradient; desktop uses theme keys (`suggestion`, `planMode`, `merged`, `error`), dimmed for the first 45%. Rejected: traffic-light green/amber/red; hex on every surface.
+**D-003 Colours: per-meter HSL hue, light to dark, red for the last 10%** (2026-11-03, Accepted)
+Context: user wanted colour to change as usage climbs. Decision: each meter has a hue (Context 212, 5h 162, Week 268); cells run 80% to 38% lightness, red `#d0605e` past 90%; hex works in the terminal and the desktop app alike. Rejected: traffic-light green/amber/red. Failed: v0.2.0 swapped desktop to theme keys after a mistaken "bars are black" diagnosis; the black was the README's monochrome code block, not the app, so 0.3.0 reverted it. The README now uses `preview.svg` for a coloured preview.

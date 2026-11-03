@@ -2,9 +2,7 @@
 
 A Claude Code mod that draws one row above the prompt with three bars: context window fill, 5-hour usage and weekly usage. Each bar has its own colour, running light to dark as it fills and turning red for the last 10%. The usage bars show the time until each limit resets.
 
-```
-Context ███░░░░░░░ 25% 50k/200k   5h ███░░░░░░░ 34% 2h10m   Week ███████░░░ 72% 3d3h
-```
+![context-bar preview: Context, 5h and Week bars, the Week bar ending in red](preview.svg)
 
 Type `/context-bar` to hide or show it; the choice is remembered across sessions. The 5h and Week bars appear once Claude Code has a rate-limit reading (subscription plans, after the first reply).
 

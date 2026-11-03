@@ -32,20 +32,11 @@ function hsl(h: number, s: number, l: number): string {
   return `#${f(0)}${f(8)}${f(4)}`
 }
 
-// The desktop app paints theme keys only (hex comes out in the text colour), so
-// there each meter takes a theme hue, dimmed for the lighter first half.
-const THEME_HUES: Record<string, string> = { Context: 'suggestion', '5h': 'planMode', Week: 'merged' }
+// The colour of the cell that ends at `fraction` of the bar (0 to 1).
+function shade(label: string, fraction: number): string {
+  if (fraction > 0.9) return RED
 
-type Paint = { color: string; dimColor?: boolean }
-
-// The paint of the cell that ends at `fraction` of the bar (0 to 1).
-function shade(label: string, fraction: number, isTerminal: boolean): Paint {
-  if (fraction > 0.9) return { color: isTerminal ? RED : 'error' }
-  if (!isTerminal) {
-    return { color: THEME_HUES[label] ?? THEME_HUES.Context, dimColor: fraction <= 0.45 }
-  }
-
-  return { color: hsl(HUES[label] ?? HUES.Context, 45, 80 - (fraction / 0.9) * 42) }
+  return hsl(HUES[label] ?? HUES.Context, 45, 80 - (fraction / 0.9) * 42)
 }
 
 function untilReset(resetsAt: string | undefined, now: number): string {
@@ -122,24 +113,23 @@ export const register: Register = on => {
       extra: m.detail ?? untilReset(m.resetsAt, now),
     }))
     const width = 10
-    const isTerminal = e.surface === 'terminal'
 
     // Fixed height and hidden overflow hold it to one row on every surface.
     return (
       <Box flexDirection="row" flexWrap="nowrap" height={1} overflow="hidden">
         {texts.map((m, i) => {
           const filled = Math.min(width, Math.round((m.percent / 100) * width))
-          const lead = shade(m.label, filled / width, isTerminal)
+          const lead = filled > 0 ? shade(m.label, filled / width) : shade(m.label, 0)
 
           return (
             <Box flexShrink={0} marginLeft={i > 0 ? 3 : 0}>
               <Text>
                 <Text dimColor>{m.label} </Text>
                 {Array.from({ length: filled }, (_, c) => (
-                  <Text {...shade(m.label, (c + 1) / width, isTerminal)}>█</Text>
+                  <Text color={shade(m.label, (c + 1) / width)}>█</Text>
                 ))}
                 <Text color={TRACK}>{'░'.repeat(width - filled)}</Text>
-                <Text color={lead.color} bold>{` ${m.pct}`}</Text>
+                <Text color={lead} bold>{` ${m.pct}`}</Text>
                 <Text dimColor>{m.extra}</Text>
               </Text>
             </Box>

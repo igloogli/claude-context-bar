@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="832" height="44" viewBox="0 0 832 44" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15">
+<rect width="100%" height="100%" rx="8" fill="#1e2027"/>
+<text x="16.0" y="27" fill="#8b9099">Context</text>
+<rect x="92.8" y="13" width="8.6" height="18" rx="1.5" fill="#a4bedc"/>
+<rect x="102.4" y="13" width="8.6" height="18" rx="1.5" fill="#93b2d6"/>
+<rect x="112.0" y="13" width="8.6" height="18" rx="1.5" fill="#3a3e46"/>
+<rect x="121.6" y="13" width="8.6" height="18" rx="1.5" fill="#3a3e46"/>
+<rect x="131.2" y="13" width="8.6" height="18" rx="1.5" fill="#3a3e46"/>
+<rect x="140.8" y="13" width="8.6" height="18" rx="1.5" fill="#3a3e46"/>
+<rect x="150.4" y="13" width="8.6" height="18" rx="1.5" fill="#3a3e46"/>
+<rect x="160.0" y="13" width="8.6" height="18" rx="1.5" fill="#3a3e46"/>
+<rect x="169.6" y="13" width="8.6" height="18" rx="1.5" fill="#3a3e46"/>
+<rect x="179.2" y="13" width="8.6" height="18" rx="1.5" fill="#3a3e46"/>
+<text x="188.8" y="27" fill="#93b2d6" font-weight="bold"> 25%</text>
+<text x="227.2" y="27" fill="#8b9099"> 50k/200k</text>
+<text x="342.4" y="27" fill="#8b9099">5h</text>
+<rect x="371.2" y="13" width="8.6" height="18" rx="1.5" fill="#a4dccb"/>
+<rect x="380.8" y="13" width="8.6" height="18" rx="1.5" fill="#93d6c2"/>
+<rect x="390.4" y="13" width="8.6" height="18" rx="1.5" fill="#81cfb8"/>
+<rect x="400.0" y="13" width="8.6" height="18" rx="1.5" fill="#3a3e46"/>
+<rect x="409.6" y="13" width="8.6" height="18" rx="1.5" fill="#3a3e46"/>
+<rect x="419.2" y="13" width="8.6" height="18" rx="1.5" fill="#3a3e46"/>
+<rect x="428.8" y="13" width="8.6" height="18" rx="1.5" fill="#3a3e46"/>
+<rect x="438.4" y="13" width="8.6" height="18" rx="1.5" fill="#3a3e46"/>
+<rect x="448.0" y="13" width="8.6" height="18" rx="1.5" fill="#3a3e46"/>
+<rect x="457.6" y="13" width="8.6" height="18" rx="1.5" fill="#3a3e46"/>
+<text x="467.2" y="27" fill="#81cfb8" font-weight="bold"> 34%</text>
+<text x="505.6" y="27" fill="#8b9099"> 2h10m</text>
+<text x="592.0" y="27" fill="#8b9099">Week</text>
+<rect x="640.0" y="13" width="8.6" height="18" rx="1.5" fill="#bea4dc"/>
+<rect x="649.6" y="13" width="8.6" height="18" rx="1.5" fill="#b293d6"/>
+<rect x="659.2" y="13" width="8.6" height="18" rx="1.5" fill="#a681cf"/>
+<rect x="668.8" y="13" width="8.6" height="18" rx="1.5" fill="#9970c9"/>
+<rect x="678.4" y="13" width="8.6" height="18" rx="1.5" fill="#8d5fc2"/>
+<rect x="688.0" y="13" width="8.6" height="18" rx="1.5" fill="#814ebc"/>
+<rect x="697.6" y="13" width="8.6" height="18" rx="1.5" fill="#7542af"/>
+<rect x="707.2" y="13" width="8.6" height="18" rx="1.5" fill="#6a3c9e"/>
+<rect x="716.8" y="13" width="8.6" height="18" rx="1.5" fill="#5e358d"/>
+<rect x="726.4" y="13" width="8.6" height="18" rx="1.5" fill="#3a3e46"/>
+<text x="736.0" y="27" fill="#5e358d" font-weight="bold"> 93%</text>
+<text x="774.4" y="27" fill="#8b9099"> 3d3h</text>
+</svg>
