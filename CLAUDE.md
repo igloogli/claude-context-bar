@@ -14,6 +14,8 @@ A Claude Code mod (hooks module plugin) that draws one row above the prompt: con
 3. Bump `version` in `.claude-plugin/plugin.json` (minor for features/fixes) so installed copies pick up the update.
 4. Add or update the entry in `decisions.md` (why, and anything that failed).
 5. Run the secret scan before every push (public repo), then commit with a clear message and push to `main`. Never force-push.
+6. Update the installed copy: `claude plugin marketplace update claude-context-bar` then `claude plugin update context-bar@claude-context-bar`. It takes effect in sessions started afterwards.
 
 ## Additional information
+- Installed on ryzen at user scope from the `claude-context-bar` marketplace (this repo), 2026-12-06. Session `dev-mods` copies only run in the session that made them.
 - Commits use the repo-local identity `igloogli` with the GitHub no-reply email; keep personal email out of history.

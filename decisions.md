@@ -8,3 +8,6 @@ Context: `Text wrap="truncate-end"` and `flexWrap` still gave two lines in the d
 
 **D-003 Colours: per-meter HSL hue, light to dark, red for the last 10%** (2026-11-03, Accepted)
 Context: user wanted colour to change as usage climbs. Decision: each meter has a hue (Context 212, 5h 162, Week 268); cells run 80% to 38% lightness, red `#d0605e` past 90%; hex works in the terminal and the desktop app alike. Rejected: traffic-light green/amber/red. Failed: v0.2.0 swapped desktop to theme keys after a mistaken "bars are black" diagnosis; the black was the README's monochrome code block, not the app, so 0.3.0 reverted it. The README now uses `preview.svg` for a coloured preview.
+
+**D-004 Install from the marketplace, not the session hot-reload** (2026-12-06, Accepted)
+Context: the mod only ran in the session that built it (its `~/.claude/dev-mods/<session>` copy), so it vanished from every later session. Decision: install at user scope with `claude plugin install context-bar@claude-context-bar`; updates go out via version bump, push, then `claude plugin update`. Rejected: relying on dev-mods hot-reload.
