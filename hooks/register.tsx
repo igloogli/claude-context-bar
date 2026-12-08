@@ -66,9 +66,17 @@ function toSnapshot(context: SessionContextUsage, limits: SessionRateLimit[]): S
   return { meters }
 }
 
+// Before the first reply there may be no figures, and on some hosts the call
+// can fail; either way the band still draws, with empty bars.
+const EMPTY: Snapshot = { meters: [{ label: 'Context', percent: 0, detail: ' waiting' }] }
+
 async function refresh($: EngineInterface) {
-  const usage = await $.session.usage()
-  await update($, snapshot, () => toSnapshot(usage.context, usage.rateLimits))
+  try {
+    const usage = await $.session.usage()
+    await update($, snapshot, () => toSnapshot(usage.context, usage.rateLimits))
+  } catch {
+    await update($, snapshot, old => old ?? EMPTY)
+  }
 }
 
 export const register: Register = on => {
@@ -102,8 +110,8 @@ export const register: Register = on => {
 
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     if (e.props.hasSurvey || !(await read($, isShown))) return next(e)
-    const snap = await read($, snapshot)
-    if (!snap) return next(e)
+    // Drawing may not write state, so with nothing read yet it shows empty bars.
+    const snap = (await read($, snapshot)) ?? EMPTY
 
     const { Box, Text } = $.ui.resolve(e)
     const now = await $.clock.now()

@@ -5,6 +5,7 @@ const BAND = {
   component: 'AbovePrompt',
   props: {
     hasSurvey: false,
+    isCollapsed: false,
     isWorking: false,
     maxRows: 10,
     bodyColumns: 100,
@@ -69,5 +70,25 @@ test('cells darken as the bar fills and the last 10% is red', async ($, on) => {
 
   const ui = await $.ui.mount({ ...BAND, surface: 'desktop' })
   expect((await ui.find({ type: 'Text', text: /^ 95%$/ }))?.props.color).toBe('#d0605e')
+  await ui.unmount()
+})
+
+test('draws empty bars when usage cannot be read', async ($, on) => {
+  on('ui.render', ($: any, e: any) => {
+    const { Text } = $.ui.resolve(e)
+
+    return <Text>engine</Text>
+  })
+  on('command.register', () => ({ value: { command: 'context-bar' } }))
+  on('store.get', () => ({ value: undefined }))
+  on('clock.now', () => ({ value: 0 }))
+  on('session.start', (_: unknown, e: any) => ({ cwd: e.cwd }))
+  on('session.usage', () => {
+    throw new Error('no session bound')
+  })
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+
+  const ui = await $.ui.mount({ ...BAND, surface: 'desktop' })
+  expect(await ui.find({ type: 'Text', text: /^ waiting$/ })).toBeTruthy()
   await ui.unmount()
 })

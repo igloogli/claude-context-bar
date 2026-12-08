@@ -14,3 +14,6 @@ Context: the mod only ran in the session that built it (its `~/.claude/dev-mods/
 
 **D-005 Install on every machine that hosts chats** (2026-12-08, Accepted)
 Context: after D-004 the bar still never showed, because the user's new chats run on the Surface Remote Control host, where the mod was not installed (Ryzen's own CLI is also older than the desktop engine, so test with the desktop's `claude.exe`). Decision: install on Ryzen and the Surface, and run every update on both. Rejected: assuming the machine Claude runs on is where the user's chats run.
+
+**D-006 Draw empty bars until figures arrive** (2026-12-08, Accepted)
+Context: in a new chat `$.session.usage()` can fail before a session is bound, so the snapshot stayed empty and the band drew nothing until a reply came. Decision: `refresh` catches and stores an empty snapshot, and the render falls back to empty bars ("Context ... waiting"). Failed: refreshing inside `ui.render`, since drawing may not write state (2.1.335 refuses `state.set` there).
