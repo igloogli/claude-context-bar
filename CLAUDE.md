@@ -17,5 +17,5 @@ A Claude Code mod (hooks module plugin) that draws one row above the prompt: con
 6. Update the installed copy: `claude plugin marketplace update claude-context-bar` then `claude plugin update context-bar@claude-context-bar`. It takes effect in sessions started afterwards.
 
 ## Additional information
-- Installed on ryzen at user scope from the `claude-context-bar` marketplace (this repo), 2026-12-06. Session `dev-mods` copies only run in the session that made them.
+- Installed at user scope from the `claude-context-bar` marketplace (this repo) on Ryzen (2026-12-06) and on the Surface Remote Control host `100.70.172.77` (2026-12-08, over SSH). Workflow step 6 must run on both: chats started from the phone or Remote Control run on the Surface. Session `dev-mods` copies only run in the session that made them.
 - Commits use the repo-local identity `igloogli` with the GitHub no-reply email; keep personal email out of history.

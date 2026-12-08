@@ -11,3 +11,6 @@ Context: user wanted colour to change as usage climbs. Decision: each meter has 
 
 **D-004 Install from the marketplace, not the session hot-reload** (2026-12-06, Accepted)
 Context: the mod only ran in the session that built it (its `~/.claude/dev-mods/<session>` copy), so it vanished from every later session. Decision: install at user scope with `claude plugin install context-bar@claude-context-bar`; updates go out via version bump, push, then `claude plugin update`. Rejected: relying on dev-mods hot-reload.
+
+**D-005 Install on every machine that hosts chats** (2026-12-08, Accepted)
+Context: after D-004 the bar still never showed, because the user's new chats run on the Surface Remote Control host, where the mod was not installed (Ryzen's own CLI is also older than the desktop engine, so test with the desktop's `claude.exe`). Decision: install on Ryzen and the Surface, and run every update on both. Rejected: assuming the machine Claude runs on is where the user's chats run.
