@@ -4,7 +4,7 @@ A Claude Code mod that draws one row above the prompt with three bars: context w
 
 ![context-bar preview: Context, 5h and Week bars, the Week bar ending in red](preview.svg)
 
-Type `/context-bar` to hide or show it; the choice is remembered across sessions. The 5h and Week bars appear once Claude Code has a rate-limit reading (subscription plans, after the first reply).
+Type `/context-bar` to hide or show it, and `/context-bar status` to also (or instead) show the same figures as a one-line status for windows that do not draw the bar, such as the desktop app viewing a chat that runs on another computer; the choice is remembered across sessions. The 5h and Week bars appear once Claude Code has a rate-limit reading (subscription plans, after the first reply).
 
 ## Install
 

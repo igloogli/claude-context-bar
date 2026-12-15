@@ -17,3 +17,6 @@ Context: after D-004 the bar still never showed, because the user's new chats ru
 
 **D-006 Draw empty bars until figures arrive** (2026-12-08, Accepted)
 Context: in a new chat `$.session.usage()` can fail before a session is bound, so the snapshot stayed empty and the band drew nothing until a reply came. Decision: `refresh` catches and stores an empty snapshot, and the render falls back to empty bars ("Context ... waiting"). Failed: refreshing inside `ui.render`, since drawing may not write state (2.1.335 refuses `state.set` there).
+
+**D-007 Remote-attached windows do not draw the band; optional status line** (2026-12-15, Accepted)
+Context: the user runs chats from the Ryzen app that execute on the Surface (Remote Control). The bar draws in the Surface's own app but not in the Ryzen window; Ryzen's app log shows `[CCD] ui_render` requests only for its own local sessions, so the remote view appears not to request plugin bands (inferred, not proven). Decision: `/context-bar status` toggles a one-line text version via `$.ui.status` (the API says status text is sent to remote surfaces), default off so it does not duplicate the bar where the bar draws. Unproven: that the Ryzen remote view shows the status line. Rejected: changing the band itself, since the cause is the client not asking for it.

@@ -7,8 +7,10 @@ const snapshot = atom({ plugin: 'context-bar', key: 'snapshot' } as const, null,
   shape: 'snapshot-2',
 })
 const isShown = atom({ plugin: 'context-bar', key: 'isShown' } as const, true)
+const hasStatus = atom({ plugin: 'context-bar', key: 'hasStatus' } as const, false)
 
 const STORE_KEY = 'isShown'
+const STATUS_KEY = 'hasStatus'
 const LIMIT_LABELS: Record<string, string> = { five_hour: '5h', seven_day: 'Week' }
 
 function short(tokens: number): string {
@@ -70,10 +72,25 @@ function toSnapshot(context: SessionContextUsage, limits: SessionRateLimit[]): S
 // can fail; either way the band still draws, with empty bars.
 const EMPTY: Snapshot = { meters: [{ label: 'Context', percent: 0, detail: ' waiting' }] }
 
+// A plain text line of the same figures. A window attached from another
+// machine (the desktop app on Ryzen viewing a chat that runs on the Surface)
+// does not draw the band, but is sent the status line.
+async function showStatus($: EngineInterface, snap: Snapshot | null) {
+  if (!snap || !(await read($, hasStatus))) return $.ui.status(undefined)
+  const now = await $.clock.now()
+  $.ui.status(
+    snap.meters
+      .map(m => `${m.label} ${Math.round(m.percent)}%${m.detail ?? untilReset(m.resetsAt, now)}`)
+      .join(' · '),
+  )
+}
+
 async function refresh($: EngineInterface) {
   try {
     const usage = await $.session.usage()
-    await update($, snapshot, () => toSnapshot(usage.context, usage.rateLimits))
+    const next = toSnapshot(usage.context, usage.rateLimits)
+    await update($, snapshot, () => next)
+    await showStatus($, next)
   } catch {
     await update($, snapshot, old => old ?? EMPTY)
   }
@@ -83,16 +100,26 @@ export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
       name: 'context-bar',
-      description: 'Show or hide the context and usage-limit bars above the prompt',
+      description: 'Show or hide the usage bars above the prompt; "status" toggles a text line for windows that cannot draw them',
     })
     const saved = await $.store.get(STORE_KEY)
     if (typeof saved === 'boolean') await update($, isShown, () => saved)
+    const savedStatus = await $.store.get(STATUS_KEY)
+    if (typeof savedStatus === 'boolean') await update($, hasStatus, () => savedStatus)
     void refresh($)
 
     return next(e)
   })
 
-  on('command.run', { command: 'context-bar' }, async $ => {
+  on('command.run', { command: 'context-bar' }, async ($, e) => {
+    if (e.args.trim() === 'status') {
+      const enabled = !(await read($, hasStatus))
+      await update($, hasStatus, () => enabled)
+      await $.store.set(STATUS_KEY, enabled)
+      await showStatus($, await read($, snapshot))
+
+      return { text: enabled ? 'Context status line on.' : 'Context status line off.' }
+    }
     const shown = !(await read($, isShown))
     await update($, isShown, () => shown)
     await $.store.set(STORE_KEY, shown)
@@ -103,7 +130,9 @@ export const register: Register = on => {
 
   // The measure carries the same figures $.session.usage() answers, so no call is needed.
   on('session.measure', async ($, e, next) => {
-    await update($, snapshot, () => toSnapshot(e.context, e.rateLimits))
+    const snap = toSnapshot(e.context, e.rateLimits)
+    await update($, snapshot, () => snap)
+    await showStatus($, snap)
 
     return next(e)
   })

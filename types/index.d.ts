@@ -3,6 +3,6 @@ export type Snapshot = { meters: Meter[] }
 
 declare module 'claude-code' {
   interface PluginState {
-    'context-bar': { snapshot: Snapshot | null; isShown: boolean }
+    'context-bar': { snapshot: Snapshot | null; isShown: boolean; hasStatus: boolean }
   }
 }
