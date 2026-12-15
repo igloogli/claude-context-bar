@@ -80,8 +80,12 @@ async function showStatus($: EngineInterface, snap: Snapshot | null) {
   const now = await $.clock.now()
   $.ui.status(
     snap.meters
-      .map(m => `${m.label} ${Math.round(m.percent)}%${m.detail ?? untilReset(m.resetsAt, now)}`)
-      .join(' · '),
+      .map(m => {
+        const filled = Math.min(8, Math.round((m.percent / 100) * 8))
+
+        return `${m.label} ${'█'.repeat(filled)}${'░'.repeat(8 - filled)} ${Math.round(m.percent)}%${m.detail ?? untilReset(m.resetsAt, now)}`
+      })
+      .join('  '),
   )
 }
 

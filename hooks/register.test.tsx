@@ -104,7 +104,7 @@ test('/context-bar status sets and clears a text status line', async ($, on) => 
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
   const first = await $.command.run({ command: 'context-bar', args: 'status', origin: { kind: 'composer' } as any } as any)
   expect(first.text).toBe('Context status line on.')
-  expect(lines.at(-1)).toContain('Context 25% 50k/200k · 5h 34% 2h10m')
+  expect(lines.at(-1)).toContain('Context ██░░░░░░ 25% 50k/200k  5h ███░░░░░ 34% 2h10m')
   const second = await $.command.run({ command: 'context-bar', args: 'status', origin: { kind: 'composer' } as any } as any)
   expect(second.text).toBe('Context status line off.')
   expect(lines.at(-1)).toBeUndefined()

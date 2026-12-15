@@ -20,3 +20,6 @@ Context: in a new chat `$.session.usage()` can fail before a session is bound, s
 
 **D-007 Remote-attached windows do not draw the band; optional status line** (2026-12-15, Accepted)
 Context: the user runs chats from the Ryzen app that execute on the Surface (Remote Control). The bar draws in the Surface's own app but not in the Ryzen window; Ryzen's app log shows `[CCD] ui_render` requests only for its own local sessions, so the remote view appears not to request plugin bands (inferred, not proven). Decision: `/context-bar status` toggles a one-line text version via `$.ui.status` (the API says status text is sent to remote surfaces), default off so it does not duplicate the bar where the bar draws. Unproven: that the Ryzen remote view shows the status line. Rejected: changing the band itself, since the cause is the client not asking for it.
+
+**D-008 Status line draws block-character bars** (2026-12-15, Accepted)
+Context: the user wants the graphical bar in the Ryzen window for Surface-hosted chats, which seems not to ask for plugin bands (D-007). Decision: the status text now draws 8-cell `█░` bars per meter (monochrome, no red end) instead of plain percentages. Unproven: that the Ryzen window shows the status line; plain text cannot carry colour.
